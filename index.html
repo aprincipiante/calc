@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanque óptimo - Cálculo Multivariado</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --ink:#1f2937;
+      --muted:#5b6472;
+      --line:#d7dce5;
+      --accent:#2f5aa8;
+      --accent-soft:#eaf1ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:32px 20px 48px;
+    }
+    .hero{
+      background:linear-gradient(135deg,#ffffff, #eef3ff);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:28px;
+      box-shadow:0 10px 28px rgba(23,37,84,.08);
+      margin-bottom:24px;
+    }
+    h1,h2,h3{margin:0 0 12px}
+    h1{font-size:32px; line-height:1.2}
+    h2{font-size:22px}
+    h3{font-size:18px}
+    p{line-height:1.6; margin:10px 0}
+    .muted{color:var(--muted)}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:24px;
+      align-items:start;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:22px;
+      box-shadow:0 8px 24px rgba(15,23,42,.05);
+    }
+    .formula{
+      background:var(--accent-soft);
+      border:1px solid #cddcff;
+      border-radius:16px;
+      padding:14px 16px;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size:22px;
+      overflow:auto;
+      margin:12px 0;
+    }
+    .mini{
+      font-size:15px;
+      font-family:inherit;
+      background:#fbfcff;
+      border-color:#e5ebf6;
+    }
+    .controls{
+      display:grid;
+      gap:14px;
+      margin-top:14px;
+    }
+    label{font-weight:600}
+    input[type="range"]{width:100%}
+    input[type="number"]{
+      width:120px;
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      font-size:16px;
+    }
+    .metrics{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:14px;
+      margin-top:18px;
+    }
+    .metric{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+      background:#fcfdff;
+    }
+    .metric small{
+      display:block;
+      color:var(--muted);
+      margin-bottom:6px;
+    }
+    .metric strong{
+      font-size:28px;
+    }
+    .tag{
+      display:inline-block;
+      background:var(--accent-soft);
+      color:var(--accent);
+      border:1px solid #cddcff;
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:13px;
+      margin-bottom:8px;
+      font-weight:600;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:12px;
+      font-size:15px;
+    }
+    th,td{
+      border:1px solid var(--line);
+      padding:10px 12px;
+      text-align:left;
+      vertical-align:top;
+    }
+    th{background:#eef3ff}
+    .svgbox{
+      background:#fbfcff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+      margin-top:16px;
+    }
+    .footer-note{
+      margin-top:22px;
+      font-size:14px;
+      color:var(--muted);
+    }
+    @media (max-width: 880px){
+      .grid{grid-template-columns:1fr}
+      h1{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="tag">Producto final del proyecto</div>
+      <h1>Optimización de un tanque abierto mediante multiplicadores de Lagrange</h1>
+      <p class="muted">Esta página sirve como apoyo para la sustentación del proyecto. Permite visualizar la solución óptima del tanque rectangular abierto y simular cómo cambian las dimensiones cuando se modifica el volumen.</p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Modelo matemático</h2>
+        <p>Se desea minimizar el área superficial de un tanque rectangular <strong>sin tapa</strong>, sujeto a la restricción de conservar un volumen fijo.</p>
+        <div class="formula">f(x, y, z) = xy + 2xz + 2yz</div>
+        <div class="formula">g(x, y, z) = xyz - V = 0</div>
+        <div class="formula mini">L(x, y, z, λ) = xy + 2xz + 2yz - λ(xyz - V)</div>
+        <p>Al imponer las condiciones <strong>∂L/∂x = 0</strong>, <strong>∂L/∂y = 0</strong>, <strong>∂L/∂z = 0</strong> y <strong>∂L/∂λ = 0</strong>, se obtiene que la base óptima debe ser cuadrada y que la altura es la mitad del lado de la base.</p>
+        <div class="formula mini">x = y, &nbsp;&nbsp; x = 2z, &nbsp;&nbsp; z = x/2</div>
+        <p>Por tanto, para un volumen cualquiera <strong>V</strong>:</p>
+        <div class="formula">x = y = (2V)<sup>1/3</sup>, &nbsp;&nbsp; z = (2V)<sup>1/3</sup>/2</div>
+        <div class="formula">A<sub>mín</sub> = 3(2V)<sup>2/3</sup></div>
+
+        <h3 style="margin-top:22px;">Comparación de formatos de presentación</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Formato</th>
+              <th>Fortaleza</th>
+              <th>Limitación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Póster</td>
+              <td>Sintetiza el resultado de forma visual.</td>
+              <td>Es estático.</td>
+            </tr>
+            <tr>
+              <td>PowerPoint</td>
+              <td>Ordena la exposición por partes.</td>
+              <td>Poca interacción con el modelo.</td>
+            </tr>
+            <tr>
+              <td><strong>Página web interactiva</strong></td>
+              <td><strong>Permite mostrar fórmulas, resultados y simulaciones en tiempo real.</strong></td>
+              <td>Requiere preparación técnica previa.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Simulación interactiva</h2>
+        <label for="volumen">Volumen del tanque (m³)</label>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <input id="volumenRango" type="range" min="8" max="200" step="1" value="32" />
+          <input id="volumenInput" type="number" min="1" step="1" value="32" />
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><small>Lado de la base (x = y)</small><strong id="lado">4.00 m</strong></div>
+          <div class="metric"><small>Altura óptima (z)</small><strong id="altura">2.00 m</strong></div>
+          <div class="metric"><small>Área superficial mínima</small><strong id="area">48.00 m²</strong></div>
+          <div class="metric"><small>Comprobación de volumen</small><strong id="check">32.00 m³</strong></div>
+        </div>
+
+        <div class="svgbox">
+          <svg id="tankSvg" viewBox="0 0 360 280" width="100%" aria-label="Esquema del tanque óptimo">
+            <defs>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 z" fill="#2f5aa8"></path>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="360" height="280" fill="#fbfcff" rx="16"></rect>
+            <polygon id="topFace" points="110,70 235,70 290,105 165,105" fill="#dfe8fb" stroke="#2f5aa8" stroke-width="2"></polygon>
+            <polygon id="frontFace" points="110,70 165,105 165,215 110,180" fill="#c8d8f8" stroke="#2f5aa8" stroke-width="2"></polygon>
+            <polygon id="sideFace" points="165,105 290,105 290,215 165,215" fill="#eef3ff" stroke="#2f5aa8" stroke-width="2"></polygon>
+            <line x1="110" y1="180" x2="235" y2="180" stroke="#2f5aa8" stroke-width="2"></line>
+            <line x1="235" y1="70" x2="235" y2="180" stroke="#2f5aa8" stroke-width="2"></line>
+            <line x1="290" y1="105" x2="235" y2="180" stroke="#2f5aa8" stroke-width="2"></line>
+
+            <line x1="103" y1="188" x2="103" y2="73" stroke="#2f5aa8" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"></line>
+            <text id="zLabel" x="28" y="132" font-size="18" fill="#1f2937">z = 2.00 m</text>
+
+            <line x1="110" y1="230" x2="235" y2="230" stroke="#2f5aa8" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"></line>
+            <text id="xLabel" x="132" y="255" font-size="18" fill="#1f2937">x = 4.00 m</text>
+
+            <line x1="243" y1="65" x2="297" y2="100" stroke="#2f5aa8" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"></line>
+            <text id="yLabel" x="270" y="55" font-size="18" fill="#1f2937">y = 4.00 m</text>
+          </svg>
+        </div>
+
+        <p class="footer-note">Caso base del proyecto: con <strong>V = 32 m³</strong>, el modelo produce <strong>x = 4 m</strong>, <strong>y = 4 m</strong>, <strong>z = 2 m</strong> y un <strong>área mínima de 48 m²</strong>.</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const rango = document.getElementById('volumenRango');
+    const input = document.getElementById('volumenInput');
+    const ladoEl = document.getElementById('lado');
+    const alturaEl = document.getElementById('altura');
+    const areaEl = document.getElementById('area');
+    const checkEl = document.getElementById('check');
+    const xLabel = document.getElementById('xLabel');
+    const yLabel = document.getElementById('yLabel');
+    const zLabel = document.getElementById('zLabel');
+
+    function format(n){
+      return Number(n).toFixed(2);
+    }
+
+    function updateFrom(value){
+      const V = Math.max(1, Number(value) || 32);
+      rango.value = V;
+      input.value = V;
+      const x = Math.cbrt(2 * V);
+      const y = x;
+      const z = x / 2;
+      const A = 3 * x * x;
+      const check = x * y * z;
+
+      ladoEl.textContent = `${format(x)} m`;
+      alturaEl.textContent = `${format(z)} m`;
+      areaEl.textContent = `${format(A)} m²`;
+      checkEl.textContent = `${format(check)} m³`;
+      xLabel.textContent = `x = ${format(x)} m`;
+      yLabel.textContent = `y = ${format(y)} m`;
+      zLabel.textContent = `z = ${format(z)} m`;
+    }
+
+    rango.addEventListener('input', e => updateFrom(e.target.value));
+    input.addEventListener('input', e => updateFrom(e.target.value));
+    updateFrom(32);
+  </script>
+</body>
+</html>
